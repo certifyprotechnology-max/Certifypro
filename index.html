@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CertifyPro | Get Certified. Get Ahead.</title>
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="Certify.png">
+    <!-- Tailwind CSS for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            dark: '#0f172a', // Slate 900
+                            card: '#1e293b', // Slate 800
+                            accent: '#3b82f6', // Blue 500
+                            highlight: '#f59e0b', // Amber 500 (complimentary to blue)
+                        }
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { 
+            background-color: #0f172a; 
+            color: #f8fafc; 
+            overflow-x: hidden;
+        }
+        .gradient-text {
+            background: linear-gradient(to right, #3b82f6, #06b6d4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        /* Logo Glow Effect */
+        .logo-glow {
+            filter: drop-shadow(0 0 15px rgba(59, 130, 246, 0.5));
+        }
+        
+        /* Canvas positioning */
+        #canvas-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none; /* Allows clicking through canvas */
+        }
+    </style>
+</head>
+<body class="antialiased relative">
+
+    <!-- Interactive Background Canvas -->
+    <canvas id="canvas-bg"></canvas>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-brand-dark/80 backdrop-blur-md border-b border-gray-800 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center">
+                    <img src="Certify.png" alt="CertifyPro Logo" class="h-14 w-auto hover:opacity-90 transition logo-glow">
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="#home" class="hover:text-brand-accent transition px-3 py-2 rounded-md text-sm font-medium">Home</a>
+                        <a href="#courses" class="hover:text-brand-accent transition px-3 py-2 rounded-md text-sm font-medium">Courses</a>
+                        <a href="#about" class="hover:text-brand-accent transition px-3 py-2 rounded-md text-sm font-medium">About</a>
+                        <a href="#contact" class="bg-brand-accent hover:bg-blue-600 text-white px-4 py-2 rounded-full text-sm font-bold transition shadow-lg shadow-blue-500/20">Contact Us</a>
+                    </div>
+                </div>
+
+                <!-- Mobile menu button -->
+                <div class="-mr-2 flex md:hidden">
+                    <button type="button" onclick="document.getElementById('mobile-menu').classList.toggle('hidden')" class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-white hover:bg-gray-700 focus:outline-none">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu (Hidden by default) -->
+        <div class="hidden md:hidden bg-brand-card/95 backdrop-blur-xl" id="mobile-menu">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#home" class="block px-3 py-2 rounded-md text-base font-medium hover:bg-gray-700">Home</a>
+                <a href="#courses" class="block px-3 py-2 rounded-md text-base font-medium hover:bg-gray-700">Courses</a>
+                <a href="#contact" class="block px-3 py-2 rounded-md text-base font-medium text-brand-accent">Contact Us</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="pt-32 pb-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto text-center relative z-10">
+        <div class="flex justify-center mb-6 animate-float">
+            <img src="Certify.png" alt="CertifyPro Logo" class="h-32 sm:h-48 w-auto logo-glow">
+        </div>
+        <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight mb-6">
+            Get Certified. <span class="gradient-text">Get Ahead.</span>
+        </h1>
+        <p class="mt-4 text-xl text-gray-400 max-w-2xl mx-auto">
+            Master PMP, AWS, Databricks, and Cyber Security with expert-led mock tests and video guides. Your path to professional success starts here.
+        </p>
+        <div class="mt-10 flex flex-col sm:flex-row justify-center gap-4">
+            <a href="#courses" class="bg-brand-accent hover:bg-blue-600 text-white px-8 py-3 rounded-lg text-lg font-bold transition shadow-lg shadow-blue-500/30 transform hover:scale-105">
+                Explore Courses
+            </a>
+            <a href="https://www.youtube.com/@CertifyProTech" target="_blank" class="bg-gray-800/80 backdrop-blur-sm hover:bg-gray-700 text-white px-8 py-3 rounded-lg text-lg font-bold transition border border-gray-700 flex items-center justify-center gap-2 transform hover:scale-105">
+                <i class="fa-brands fa-youtube text-red-500"></i> Watch Free
+            </a>
+        </div>
+        
+        <!-- Tech Stack Icons -->
+        <div class="mt-16 pt-8 border-t border-gray-800/50">
+            <p class="text-sm text-gray-500 uppercase tracking-widest mb-6">Trusted Preparation For</p>
+            <div class="flex flex-wrap justify-center gap-8 text-gray-400 text-3xl">
+                <i class="fa-brands fa-aws hover:text-white hover:text-orange-500 transition duration-300 transform hover:scale-110" title="AWS"></i>
+                <i class="fa-brands fa-microsoft hover:text-white hover:text-blue-400 transition duration-300 transform hover:scale-110" title="Azure"></i>
+                <i class="fa-brands fa-google hover:text-white hover:text-red-400 transition duration-300 transform hover:scale-110" title="GCP"></i>
+                <i class="fa-brands fa-python hover:text-white hover:text-yellow-300 transition duration-300 transform hover:scale-110" title="Python"></i>
+                <i class="fa-solid fa-database hover:text-white hover:text-cyan-400 transition duration-300 transform hover:scale-110" title="Databricks/SQL"></i>
+                <i class="fa-solid fa-list-check hover:text-white hover:text-green-400 transition duration-300 transform hover:scale-110" title="PMP/Scrum"></i>
+                <i class="fa-solid fa-shield-cat hover:text-white hover:text-purple-500 transition duration-300 transform hover:scale-110" title="Cyber Security"></i>
+            </div>
+        </div>
+    </section>
+
+    <!-- Courses Section -->
+    <section id="courses" class="py-20 bg-brand-dark/50 relative z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold text-white">Popular Certification Tracks</h2>
+                <p class="mt-4 text-gray-400">Comprehensive mock exams and video series designed for passing.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <!-- Card 1: PMP & Agile -->
+                <div class="bg-brand-card/80 backdrop-blur-sm border border-gray-700 rounded-xl overflow-hidden hover:border-brand-accent transition duration-300 shadow-xl transform hover:-translate-y-2">
+                    <div class="h-2 bg-brand-highlight"></div>
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3 py-1 bg-blue-900/50 text-blue-300 text-xs rounded-full font-semibold border border-blue-800">Management</span>
+                            <i class="fa-solid fa-tasks text-gray-500"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2">PMP & Scrum Master</h3>
+                        <p class="text-gray-400 text-sm mb-6">Master the PMBOK guide and Agile methodologies (CSM, PSM) with realistic mock scenarios.</p>
+                        <a href="#" class="block w-full text-center bg-gray-700 hover:bg-gray-600 py-2 rounded-lg text-sm font-semibold transition">View Course</a>
+                    </div>
+                </div>
+
+                <!-- Card 2: Cloud Computing -->
+                <div class="bg-brand-card/80 backdrop-blur-sm border border-gray-700 rounded-xl overflow-hidden hover:border-brand-accent transition duration-300 shadow-xl transform hover:-translate-y-2">
+                    <div class="h-2 bg-brand-accent"></div>
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3 py-1 bg-blue-900/50 text-blue-300 text-xs rounded-full font-semibold border border-blue-800">Cloud</span>
+                            <i class="fa-solid fa-cloud text-gray-500"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2">AWS, Azure & GCP</h3>
+                        <p class="text-gray-400 text-sm mb-6">Complete cloud coverage. Solutions Architect, Azure Fundamentals, and Google Cloud Engineer prep.</p>
+                        <a href="#" class="block w-full text-center bg-gray-700 hover:bg-gray-600 py-2 rounded-lg text-sm font-semibold transition">View Course</a>
+                    </div>
+                </div>
+
+                <!-- Card 3: Data & Analytics -->
+                <div class="bg-brand-card/80 backdrop-blur-sm border border-gray-700 rounded-xl overflow-hidden hover:border-brand-accent transition duration-300 shadow-xl transform hover:-translate-y-2">
+                    <div class="h-2 bg-cyan-500"></div>
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3 py-1 bg-blue-900/50 text-blue-300 text-xs rounded-full font-semibold border border-blue-800">Data & AI</span>
+                            <i class="fa-solid fa-database text-gray-500"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2">Data & Analytics</h3>
+                        <p class="text-gray-400 text-sm mb-6">Databricks, SQL, and Data Engineering paths. Master Big Data pipelines and Analytics.</p>
+                        <a href="#" class="block w-full text-center bg-gray-700 hover:bg-gray-600 py-2 rounded-lg text-sm font-semibold transition">View Course</a>
+                    </div>
+                </div>
+
+                <!-- Card 4: Business Analyst -->
+                <div class="bg-brand-card/80 backdrop-blur-sm border border-gray-700 rounded-xl overflow-hidden hover:border-brand-accent transition duration-300 shadow-xl transform hover:-translate-y-2">
+                    <div class="h-2 bg-purple-500"></div>
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3 py-1 bg-blue-900/50 text-blue-300 text-xs rounded-full font-semibold border border-blue-800">Analysis</span>
+                            <i class="fa-solid fa-chart-line text-gray-500"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2">Business Analyst</h3>
+                        <p class="text-gray-400 text-sm mb-6">ECBA, CCBA & CBAP prep. Master requirements analysis and stakeholder management.</p>
+                        <a href="#" class="block w-full text-center bg-gray-700 hover:bg-gray-600 py-2 rounded-lg text-sm font-semibold transition">View Course</a>
+                    </div>
+                </div>
+
+                <!-- Card 5: Product Management -->
+                <div class="bg-brand-card/80 backdrop-blur-sm border border-gray-700 rounded-xl overflow-hidden hover:border-brand-accent transition duration-300 shadow-xl transform hover:-translate-y-2">
+                    <div class="h-2 bg-pink-500"></div>
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3 py-1 bg-blue-900/50 text-blue-300 text-xs rounded-full font-semibold border border-blue-800">Product</span>
+                            <i class="fa-solid fa-lightbulb text-gray-500"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2">Product Management</h3>
+                        <p class="text-gray-400 text-sm mb-6">Strategy, Roadmapping, and MVP. Prepare for specialized Product Manager roles.</p>
+                        <a href="#" class="block w-full text-center bg-gray-700 hover:bg-gray-600 py-2 rounded-lg text-sm font-semibold transition">View Course</a>
+                    </div>
+                </div>
+
+                <!-- Card 6: Developer & Tester -->
+                <div class="bg-brand-card/80 backdrop-blur-sm border border-gray-700 rounded-xl overflow-hidden hover:border-brand-accent transition duration-300 shadow-xl transform hover:-translate-y-2">
+                    <div class="h-2 bg-green-500"></div>
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3 py-1 bg-blue-900/50 text-blue-300 text-xs rounded-full font-semibold border border-blue-800">Development</span>
+                            <i class="fa-solid fa-code text-gray-500"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2">Developer & Tester</h3>
+                        <p class="text-gray-400 text-sm mb-6">ISTQB, Selenium & Coding Interviews. Automation strategies for QA and Devs.</p>
+                        <a href="#" class="block w-full text-center bg-gray-700 hover:bg-gray-600 py-2 rounded-lg text-sm font-semibold transition">View Course</a>
+                    </div>
+                </div>
+
+                 <!-- Card 7: Cyber Security -->
+                 <div class="bg-brand-card/80 backdrop-blur-sm border border-gray-700 rounded-xl overflow-hidden hover:border-brand-accent transition duration-300 shadow-xl transform hover:-translate-y-2">
+                    <div class="h-2 bg-red-600"></div>
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3 py-1 bg-blue-900/50 text-blue-300 text-xs rounded-full font-semibold border border-blue-800">Security</span>
+                            <i class="fa-solid fa-shield-cat text-gray-500"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2">Cyber Security</h3>
+                        <p class="text-gray-400 text-sm mb-6">CISSP, CISM & Security+. Defend networks and master ethical hacking principles.</p>
+                        <a href="#" class="block w-full text-center bg-gray-700 hover:bg-gray-600 py-2 rounded-lg text-sm font-semibold transition">View Course</a>
+                    </div>
+                </div>
+
+                <!-- Card 8: DevOps & CI/CD -->
+                <div class="bg-brand-card/80 backdrop-blur-sm border border-gray-700 rounded-xl overflow-hidden hover:border-brand-accent transition duration-300 shadow-xl transform hover:-translate-y-2">
+                    <div class="h-2 bg-orange-600"></div>
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3 py-1 bg-blue-900/50 text-blue-300 text-xs rounded-full font-semibold border border-blue-800">DevOps</span>
+                            <i class="fa-solid fa-infinity text-gray-500"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2">DevOps & CI/CD</h3>
+                        <p class="text-gray-400 text-sm mb-6">Jenkins, Docker, Kubernetes & GitHub Actions. Master the automated deployment pipeline.</p>
+                        <a href="#" class="block w-full text-center bg-gray-700 hover:bg-gray-600 py-2 rounded-lg text-sm font-semibold transition">View Course</a>
+                    </div>
+                </div>
+
+                <!-- Card 9: Networking -->
+                <div class="bg-brand-card/80 backdrop-blur-sm border border-gray-700 rounded-xl overflow-hidden hover:border-brand-accent transition duration-300 shadow-xl transform hover:-translate-y-2">
+                    <div class="h-2 bg-teal-500"></div>
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3 py-1 bg-blue-900/50 text-blue-300 text-xs rounded-full font-semibold border border-blue-800">Networking</span>
+                            <i class="fa-solid fa-network-wired text-gray-500"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2">Networking</h3>
+                        <p class="text-gray-400 text-sm mb-6">CCNA, CCNP & Network+. Deep dive into routing, switching, and network infrastructure.</p>
+                        <a href="#" class="block w-full text-center bg-gray-700 hover:bg-gray-600 py-2 rounded-lg text-sm font-semibold transition">View Course</a>
+                    </div>
+                </div>
+
+            </div>
+            
+            <div class="text-center mt-12">
+                <a href="https://www.youtube.com/@CertifyProTech" target="_blank" class="inline-flex items-center text-brand-accent hover:text-white font-semibold transition group">
+                    View all series on YouTube <i class="fa-solid fa-arrow-right ml-2 transform group-hover:translate-x-1 transition"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="py-20 bg-brand-dark/80 backdrop-blur-md border-t border-gray-800 relative z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold text-white">Success Stories</h2>
+                <p class="mt-4 text-gray-400">Join thousands of professionals who accelerated their careers with CertifyPro.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Testimonial 1 -->
+                <div class="bg-brand-card/90 p-8 rounded-xl relative shadow-lg border border-gray-700 hover:border-brand-accent transition">
+                    <i class="fa-solid fa-quote-left text-brand-accent text-3xl opacity-20 absolute top-6 left-6"></i>
+                    <p class="text-gray-300 mb-6 relative z-10 pt-6">"The PMP mock tests were harder than the real exam, which was perfect. I felt completely over-prepared and passed with Above Target in all domains."</p>
+                    <div class="flex items-center gap-4">
+                        <div class="h-10 w-10 rounded-full bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center text-white font-bold text-sm shadow-md">JD</div>
+                        <div>
+                            <h4 class="text-white font-bold text-sm">John Doe</h4>
+                            <p class="text-brand-accent text-xs">Project Manager, PMP</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 2 -->
+                <div class="bg-brand-card/90 p-8 rounded-xl relative shadow-lg border border-gray-700 hover:border-brand-accent transition">
+                    <i class="fa-solid fa-quote-left text-brand-accent text-3xl opacity-20 absolute top-6 left-6"></i>
+                    <p class="text-gray-300 mb-6 relative z-10 pt-6">"I was struggling with AWS networking concepts until I watched the CertifyPro breakdown series. The visual explanations made it click instantly."</p>
+                    <div class="flex items-center gap-4">
+                        <div class="h-10 w-10 rounded-full bg-gradient-to-br from-green-400 to-cyan-500 flex items-center justify-center text-white font-bold text-sm shadow-md">SJ</div>
+                        <div>
+                            <h4 class="text-white font-bold text-sm">Sarah Jenkins</h4>
+                            <p class="text-brand-accent text-xs">Cloud Architect, AWS SAA</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 3 -->
+                <div class="bg-brand-card/90 p-8 rounded-xl relative shadow-lg border border-gray-700 hover:border-brand-accent transition">
+                    <i class="fa-solid fa-quote-left text-brand-accent text-3xl opacity-20 absolute top-6 left-6"></i>
+                    <p class="text-gray-300 mb-6 relative z-10 pt-6">"The Databricks practice questions are spot on. They cover the tricky edge cases that usually trip you up. Highly recommended for Data Engineers."</p>
+                    <div class="flex items-center gap-4">
+                        <div class="h-10 w-10 rounded-full bg-gradient-to-br from-pink-500 to-orange-400 flex items-center justify-center text-white font-bold text-sm shadow-md">MK</div>
+                        <div>
+                            <h4 class="text-white font-bold text-sm">Michael Kim</h4>
+                            <p class="text-brand-accent text-xs">Data Engineer, Databricks</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 max-w-4xl mx-auto px-4 text-center relative z-10">
+        <h2 class="text-3xl font-bold text-white mb-6">Why Choose CertifyPro?</h2>
+        <p class="text-gray-400 text-lg leading-relaxed">
+            We don't just dump information; we teach you how to pass. CertifyPro bridges the gap between theoretical knowledge and exam-day reality. 
+            Whether you are validating your skills in Project Management or pivoting to Cloud Architecture, our mock tests are engineered to simulate the real pressure of the exam.
+        </p>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-brand-card/80 backdrop-blur-md relative z-10">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-white">Get In Touch</h2>
+                <p class="mt-4 text-gray-400">Have questions about a specific course or need guidance? Drop us an email or give us a call.</p>
+            </div>
+
+            <form class="space-y-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label for="name" class="block text-sm font-medium text-gray-400 mb-2">Name</label>
+                        <input type="text" id="name" class="w-full bg-brand-dark/50 border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-brand-accent transition" placeholder="Your Name">
+                    </div>
+                    <div>
+                        <label for="email" class="block text-sm font-medium text-gray-400 mb-2">Email</label>
+                        <input type="email" id="email" class="w-full bg-brand-dark/50 border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-brand-accent transition" placeholder="your@email.com">
+                    </div>
+                </div>
+                <div>
+                    <label for="phone" class="block text-sm font-medium text-gray-400 mb-2">Mobile Number</label>
+                    <input type="tel" id="phone" class="w-full bg-brand-dark/50 border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-brand-accent transition" placeholder="Your Mobile Number">
+                </div>
+                <div>
+                    <label for="message" class="block text-sm font-medium text-gray-400 mb-2">Message</label>
+                    <textarea id="message" rows="4" class="w-full bg-brand-dark/50 border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-brand-accent transition" placeholder="How can we help you?"></textarea>
+                </div>
+                <div class="text-center">
+                    <button type="submit" class="bg-brand-accent hover:bg-blue-600 text-white px-8 py-3 rounded-lg font-bold transition shadow-lg w-full md:w-auto transform hover:-translate-y-1">
+                        Send Message
+                    </button>
+                </div>
+            </form>
+
+            <div class="mt-12 text-center text-gray-400 space-y-6">
+                <div>
+                    <p class="mb-1 text-sm text-gray-500 uppercase tracking-widest">Email Us</p>
+                    <a href="mailto:contact@certifypro.com" class="text-brand-accent text-lg font-semibold hover:underline">contact@certifypro.com</a>
+                </div>
+                <div>
+                    <p class="mb-1 text-sm text-gray-500 uppercase tracking-widest">Call / WhatsApp</p>
+                    <a href="tel:8451072388" class="text-brand-accent text-2xl font-bold hover:text-white transition flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-phone"></i> +91 84510 72388
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-brand-dark border-t border-gray-800 py-10 relative z-10">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <div class="flex items-center justify-center mb-6">
+                <img src="Certify.png" alt="CertifyPro Logo" class="h-20 w-auto logo-glow">
+            </div>
+            <div class="flex justify-center space-x-6 mb-6">
+                <a href="https://www.youtube.com/@CertifyProTech" target="_blank" class="text-gray-400 hover:text-white transition transform hover:scale-125"><i class="fa-brands fa-youtube text-2xl"></i></a>
+                <a href="#" class="text-gray-400 hover:text-white transition transform hover:scale-125"><i class="fa-brands fa-linkedin text-2xl"></i></a>
+                <a href="#" class="text-gray-400 hover:text-white transition transform hover:scale-125"><i class="fa-brands fa-twitter text-2xl"></i></a>
+            </div>
+            <p class="text-gray-600 text-sm">
+                &copy; 2026 CertifyPro. All rights reserved.
+            </p>
+        </div>
+    </footer>
+
+    <!-- Star Animation Script (Lightning Removed) -->
+    <script>
+        const canvas = document.getElementById('canvas-bg');
+        const ctx = canvas.getContext('2d');
+
+        let width, height;
+
+        function resize() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resize);
+        resize();
+
+        // --- Stars ---
+        const starCount = 300;
+        const stars = [];
+
+        class Star {
+            constructor() {
+                this.reset();
+            }
+
+            reset() {
+                this.x = Math.random() * width;
+                this.y = Math.random() * height;
+                this.size = Math.random() * 2;
+                this.speed = Math.random() * 0.2 + 0.05; // Slow drift
+                this.alpha = Math.random();
+                this.twinkleDir = Math.random() > 0.5 ? 1 : -1;
+                this.twinkleSpeed = Math.random() * 0.01 + 0.002;
+            }
+
+            update() {
+                // Move down slowly
+                this.y += this.speed;
+                if (this.y > height) {
+                    this.y = 0;
+                    this.x = Math.random() * width;
+                }
+
+                // Twinkle effect
+                this.alpha += this.twinkleDir * this.twinkleSpeed;
+                if (this.alpha > 1 || this.alpha < 0.2) {
+                    this.twinkleDir *= -1;
+                }
+            }
+
+            draw() {
+                ctx.fillStyle = `rgba(255, 255, 255, ${this.alpha})`;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        // Initialize Objects
+        for(let i=0; i<starCount; i++) {
+            stars.push(new Star());
+        }
+        
+        function animate() {
+            // Clear background
+            ctx.fillStyle = '#0f172a';
+            ctx.fillRect(0, 0, width, height);
+
+            // Draw Stars
+            stars.forEach(star => {
+                star.update();
+                star.draw();
+            });
+
+            requestAnimationFrame(animate);
+        }
+
+        animate();
+    </script>
+
+</body>
+</html>
